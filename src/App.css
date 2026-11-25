@@ -112,6 +112,34 @@ a {
   background: #38bdf8;
 }
 
+/* ---------- Danh mục bánh kẹo ---------- */
+.category-section {
+  margin-bottom: 32px;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.category-chip {
+  background: #fff;
+  color: #1f2937;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.category-chip:hover {
+  border-color: #1f5fd1;
+  color: #1f5fd1;
+}
+
 /* ---------- Danh sách sản phẩm ---------- */
 main {
   padding: 32px 0;
