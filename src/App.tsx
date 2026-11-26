@@ -13,6 +13,9 @@ function App() {
     sort: "asc",
   });
   const bakedCakes = filterProducts(products, { category: "Bánh nướng" });
+  const lowStockProducts = products.filter(
+    (p) => p.stock >= 1 && p.stock <= 5
+  );
 
   return (
     <>
@@ -27,6 +30,10 @@ function App() {
             items={cheapProducts}
           />
           <ProductList title="Bánh nướng thơm ngon" items={bakedCakes} />
+          <ProductList
+            title="Sản phẩm sắp hết hàng"
+            items={lowStockProducts}
+          />
         </div>
       </main>
       <Footer />
