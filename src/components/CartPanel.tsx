@@ -6,6 +6,7 @@ type Props = {
   items: CartItem[];
   onChangeQuantity: (productId: number, quantity: number) => void;
   onRemove: (productId: number) => void;
+  onClear: () => void;
   onClose: () => void;
 };
 
@@ -13,6 +14,7 @@ export default function CartPanel({
   items,
   onChangeQuantity,
   onRemove,
+  onClear,
   onClose,
 }: Props) {
   return (
@@ -32,7 +34,12 @@ export default function CartPanel({
         </div>
 
         {items.length === 0 ? (
-          <p className="empty">Giỏ hàng đang trống.</p>
+          <div className="cart-empty">
+            <p className="empty">Giỏ hàng đang trống.</p>
+            <button type="button" className="btn" onClick={onClose}>
+              Tiếp tục mua sắm
+            </button>
+          </div>
         ) : (
           <ul className="cart-list">
             {items.map(({ product, quantity }) => (
@@ -69,9 +76,16 @@ export default function CartPanel({
           </ul>
         )}
 
-        <div className="cart-total">
-          <span>Tổng cộng</span>
-          <strong>{formatPrice(calcTotal(items))}</strong>
+        <div className="cart-footer">
+          <div className="cart-total">
+            <span>Tổng cộng</span>
+            <strong>{formatPrice(calcTotal(items))}</strong>
+          </div>
+          {items.length > 0 && (
+            <button type="button" className="clear-btn" onClick={onClear}>
+              Xóa hết
+            </button>
+          )}
         </div>
       </aside>
     </>

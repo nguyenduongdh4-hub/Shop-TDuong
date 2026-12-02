@@ -24,6 +24,7 @@ function App() {
   const [keyword, setKeyword] = useState("");
   const [category, setCategory] = useState("");
   const [sort, setSort] = useState<SortOrder | "">("");
+  const [inStockOnly, setInStockOnly] = useState(false);
   const [showCart, setShowCart] = useState(false);
 
   // Giá trị suy ra từ state: tính lại mỗi lần render, không cần state riêng
@@ -31,6 +32,7 @@ function App() {
     keyword,
     category: category || undefined,
     sort: sort || undefined,
+    inStockOnly,
   });
 
   // Hàm xử lý sự kiện: luôn tạo mảng mới, không sửa trực tiếp state cũ
@@ -47,6 +49,10 @@ function App() {
     setCart((prev) => removeFromCart(prev, productId));
   };
 
+  const handleClearCart = () => {
+    setCart([]);
+  };
+
   return (
     <>
       <Header
@@ -60,10 +66,12 @@ function App() {
             keyword={keyword}
             category={category}
             sort={sort}
+            inStockOnly={inStockOnly}
             categories={getCategories(products)}
             onKeywordChange={setKeyword}
             onCategoryChange={setCategory}
             onSortChange={setSort}
+            onInStockOnlyChange={setInStockOnly}
           />
           <ProductList
             title="Sản phẩm"
@@ -77,6 +85,7 @@ function App() {
           items={cart}
           onChangeQuantity={handleChangeQuantity}
           onRemove={handleRemove}
+          onClear={handleClearCart}
           onClose={() => setShowCart(false)}
         />
       )}
