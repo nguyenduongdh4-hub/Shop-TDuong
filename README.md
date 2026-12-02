@@ -1,6 +1,6 @@
-# ShopTDuong – Lab 1 & Lab 2
+# ShopTDuong – Lab 1, Lab 2 & Lab 3
 
-Trang chủ cửa hàng bánh kẹo **ShopTDuong** xây dựng bằng **React + TypeScript + Vite** cho học phần *Công nghệ lập trình hiện đại*.
+Ứng dụng cửa hàng bánh kẹo **ShopTDuong** xây dựng bằng **React + TypeScript + Vite** cho học phần *Công nghệ lập trình hiện đại*.
 
 ## Cấu trúc dự án
 
@@ -11,10 +11,11 @@ Trang chủ cửa hàng bánh kẹo **ShopTDuong** xây dựng bằng **React + 
 └── src/
     ├── components/
     │   ├── Banner.tsx        # Khối khuyến mãi nổi bật
-    │   ├── CategoryList.tsx  # Danh mục bánh kẹo (dùng getCategories)
-    │   ├── Header.tsx        # Thanh điều hướng & giỏ hàng
-    │   ├── ProductCard.tsx   # Thẻ sản phẩm (dùng formatPrice + nhãn Hết hàng)
-    │   ├── ProductList.tsx   # Lưới sản phẩm tự co giãn
+    │   ├── CartPanel.tsx     # Lab 3: Khung giỏ hàng tương tác (tăng/giảm/xóa/tổng tiền)
+    │   ├── Header.tsx        # Thanh điều hướng & nút mở giỏ hàng
+    │   ├── ProductCard.tsx   # Thẻ sản phẩm + nút Thêm vào giỏ
+    │   ├── ProductList.tsx   # Lưới sản phẩm & trạng thái rỗng
+    │   ├── SearchBar.tsx     # Lab 3: Thanh tìm kiếm, lọc danh mục & sắp xếp có kiểm soát
     │   └── Footer.tsx        # Chân trang
     ├── data/
     │   └── products.ts       # Kiểu dữ liệu Product & danh sách 6 sản phẩm bánh kẹo
@@ -32,6 +33,4 @@ Trang chủ cửa hàng bánh kẹo **ShopTDuong** xây dựng bằng **React + 
 ```bash
 npm install
 npm run dev
-node playground/es6.ts
-node playground/test-cart.ts
 ```

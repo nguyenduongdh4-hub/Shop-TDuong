@@ -3,9 +3,10 @@ import { formatPrice } from "../utils/format";
 
 type Props = {
   product: Product;
+  onAdd: (product: Product) => void;
 };
 
-export default function ProductCard({ product }: Props) {
+export default function ProductCard({ product, onAdd }: Props) {
   const outOfStock = product.stock === 0;
 
   return (
@@ -18,7 +19,12 @@ export default function ProductCard({ product }: Props) {
         <span className="product-category">{product.category}</span>
         <h3>{product.name}</h3>
         <p className="product-price">{formatPrice(product.price)}</p>
-        <button type="button" className="btn" disabled={outOfStock}>
+        <button
+          type="button"
+          className="btn"
+          disabled={outOfStock}
+          onClick={() => onAdd(product)}
+        >
           Thêm vào giỏ
         </button>
       </div>
