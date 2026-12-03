@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Banner from "../components/Banner";
+import CategoryList from "../components/CategoryList";
 import SearchBar from "../components/SearchBar";
 import ProductList from "../components/ProductList";
 import type { Product } from "../data/products";
@@ -37,6 +38,7 @@ export default function HomePage() {
   return (
     <>
       <Banner />
+      <CategoryList items={products} />
       <div id="products">
         <SearchBar
           keyword={keyword}

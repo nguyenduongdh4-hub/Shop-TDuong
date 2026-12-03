@@ -3,7 +3,7 @@ import { useCart } from "../hooks/useCart";
 import { formatPrice } from "../utils/format";
 
 export default function CartPage() {
-  const { items, total, changeQuantity, remove } = useCart();
+  const { items, total, changeQuantity, remove, clear } = useCart();
 
   if (items.length === 0) {
     return (
@@ -82,9 +82,14 @@ export default function CartPage() {
         <span className="cart-summary-total">
           Tổng cộng: <strong>{formatPrice(total)}</strong>
         </span>
-        <button type="button" className="btn" disabled>
-          Đặt hàng (buổi 7)
-        </button>
+        <div className="cart-summary-actions">
+          <button type="button" className="clear-btn" onClick={clear}>
+            Xóa hết
+          </button>
+          <button type="button" className="btn" disabled>
+            Đặt hàng (buổi 7)
+          </button>
+        </div>
       </div>
     </div>
   );
