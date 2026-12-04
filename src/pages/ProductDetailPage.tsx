@@ -16,7 +16,6 @@ export default function ProductDetailPage() {
   const [error, setError] = useState("");
   const [quantity, setQuantity] = useState(1);
 
-  // Chạy lại mỗi khi id trên URL thay đổi
   useEffect(() => {
     let active = true;
     getProducts()
@@ -66,38 +65,88 @@ export default function ProductDetailPage() {
 
   return (
     <>
+      <div className="container category-breadcrumb">
+        <Link to="/" className="back-link">
+          ← Quay lại thực đơn bánh
+        </Link>
+      </div>
+
       <div className="container detail">
         <div className="detail-media">
           <img src={product.image} alt={product.name} />
         </div>
+
         <div className="detail-info">
           <Link
             to={`/category/${encodeURIComponent(product.category)}`}
             className="product-category category-link"
           >
-            {product.category}
+            🍪 {product.category}
           </Link>
           <h1>{product.name}</h1>
           <p className="product-price detail-price">
             {formatPrice(product.price)}
           </p>
           <p className="detail-desc">{product.description}</p>
-          <p className="detail-stock">Còn lại: {product.stock} sản phẩm</p>
+
+          <div className="bakery-ticket">
+            <div>
+              <span>Tình trạng quầy</span>
+              <strong>
+                {product.stock > 0
+                  ? `Còn lại ${product.stock} hộp tươi mới`
+                  : "Đã hết mẻ hôm nay"}
+              </strong>
+            </div>
+            <div>
+              <span>Bảo quản</span>
+              <strong>Ngăn mát / Nhiệt độ phòng thoáng mát</strong>
+            </div>
+            <div>
+              <span>Đóng gói</span>
+              <strong>Hộp giấy Kraft kèm túi giữ nhiệt</strong>
+            </div>
+          </div>
 
           {product.stock > 0 ? (
             <div className="detail-actions">
-              <input
-                type="number"
-                min={1}
-                max={product.stock}
-                value={quantity}
-                onChange={(e) => {
-                  const next = Number(e.target.value);
-                  if (!Number.isNaN(next)) {
-                    setQuantity(Math.min(product.stock, Math.max(1, next)));
+              <div className="detail-stepper">
+                <button
+                  type="button"
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                >
+                  −
+                </button>
+                <input
+                  type="number"
+                  min={1}
+                  max={product.stock}
+                  value={quantity}
+                  onChange={(e) => {
+                    const next = Number(e.target.value);
+                    if (!Number.isNaN(next)) {
+                      setQuantity(Math.min(product.stock, Math.max(1, next)));
+                    }
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    setQuantity((q) => Math.min(product.stock, q + 1))
                   }
-                }}
-              />
+                  disabled={quantity >= product.stock}
+                >
+                  +
+                </button>
+              </div>
+
+              <button
+                type="button"
+                className="btn btn-outline"
+                onClick={() => add(product, quantity)}
+              >
+                + Thêm vào giỏ
+              </button>
               <button type="button" className="btn" onClick={handleBuy}>
                 Mua ngay
               </button>

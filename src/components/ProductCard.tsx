@@ -10,28 +10,39 @@ type Props = {
 export default function ProductCard({ product }: Props) {
   const { add } = useCart();
   const outOfStock = product.stock === 0;
+  const lowStock = product.stock > 0 && product.stock <= 5;
 
   return (
-    <div className="product-card">
+    <article className="product-card">
       <Link to={`/products/${product.id}`} className="product-thumb">
         <img src={product.image} alt={product.name} />
+        <span className="card-category-pill">{product.category}</span>
         {outOfStock && <span className="out-of-stock-badge">Hết hàng</span>}
+        {lowStock && (
+          <span className="low-stock-badge">Chỉ còn {product.stock}</span>
+        )}
       </Link>
+
       <div className="product-body">
-        <span className="product-category">{product.category}</span>
         <Link to={`/products/${product.id}`} className="product-title-link">
           <h3>{product.name}</h3>
         </Link>
-        <p className="product-price">{formatPrice(product.price)}</p>
-        <button
-          type="button"
-          className="btn"
-          disabled={outOfStock}
-          onClick={() => add(product)}
-        >
-          Thêm vào giỏ
-        </button>
+        {product.description && (
+          <p className="product-excerpt">{product.description}</p>
+        )}
+
+        <div className="product-footer-row">
+          <p className="product-price">{formatPrice(product.price)}</p>
+          <button
+            type="button"
+            className="btn card-add-btn"
+            disabled={outOfStock}
+            onClick={() => add(product)}
+          >
+            {outOfStock ? "Tạm hết" : "+ Thêm giỏ"}
+          </button>
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
