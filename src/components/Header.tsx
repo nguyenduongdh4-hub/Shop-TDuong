@@ -1,8 +1,10 @@
 import { Link, NavLink } from "react-router";
 import { useCart } from "../hooks/useCart";
+import { useAuth } from "../hooks/useAuth";
 
 export default function Header() {
   const { count } = useCart();
+  const { user, logout } = useAuth();
 
   return (
     <header className="header-wrap">
@@ -31,12 +33,28 @@ export default function Header() {
               Thực đơn bánh
             </NavLink>
             <NavLink to="/about">Câu chuyện tiệm</NavLink>
+            {user && <NavLink to="/my-orders">Đơn của tôi</NavLink>}
+            {user?.role === "admin" && <NavLink to="/admin/products">Quản trị</NavLink>}
           </nav>
 
-          <Link to="/cart" className="cart-link">
-            <span>🛒 Giỏ bánh</span>
-            <strong className="cart-pill-count">{count}</strong>
-          </Link>
+          <div className="header-actions">
+            {user ? (
+              <div className="account-box">
+                <span className="hello">Chào, {user.fullName}</span>
+                <button type="button" className="logout-btn" onClick={logout}>
+                  Đăng xuất
+                </button>
+              </div>
+            ) : (
+              <Link to="/login" className="login-link">
+                Đăng nhập
+              </Link>
+            )}
+            <Link to="/cart" className="cart-link">
+              <span>🛒 Giỏ bánh</span>
+              <strong className="cart-pill-count">{count}</strong>
+            </Link>
+          </div>
         </div>
       </div>
     </header>

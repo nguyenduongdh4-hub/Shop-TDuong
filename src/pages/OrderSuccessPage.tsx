@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import type { Order } from "../types/api";
-import { getOrderById } from "../services/orderService";
+import { getOrderById, statusLabel } from "../services/orderService";
 import { getErrorMessage } from "../services/api";
 import { formatPrice } from "../utils/format";
 
@@ -60,7 +60,7 @@ export default function OrderSuccessPage() {
         </p>
         <p>
           <span>Trạng thái</span>
-          <strong>{order.status === "pending" ? "Chờ xác nhận" : order.status}</strong>
+          <strong>{statusLabel(order.status)}</strong>
         </p>
       </div>
 

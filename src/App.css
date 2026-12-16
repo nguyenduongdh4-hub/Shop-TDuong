@@ -1313,3 +1313,188 @@ main {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Lab 8: tài khoản, phân quyền, quản trị ---------- */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.account-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hello {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.logout-btn,
+.login-link {
+  padding: 8px 16px;
+  border: 1px solid var(--border-warm);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink-cocoa);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.logout-btn:hover,
+.login-link:hover {
+  border-color: var(--accent-berry);
+  color: var(--accent-berry);
+}
+
+.auth-page {
+  max-width: 440px;
+  margin: 40px auto 56px;
+}
+
+.auth-switch {
+  text-align: center;
+  color: var(--ink-muted);
+}
+
+.auth-switch a,
+.table-link {
+  color: var(--accent-berry);
+  font-weight: 700;
+}
+
+.form .hint {
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.form select {
+  padding: 11px 14px;
+  border: 1px solid var(--border-warm);
+  border-radius: 12px;
+  background: var(--bg-cream);
+  font: inherit;
+  font-weight: 400;
+  color: var(--ink-cocoa);
+}
+
+.form-success {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #ecfdf3;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.page-block {
+  margin-bottom: 48px;
+}
+
+.admin-page .section-head-row {
+  margin-bottom: 18px;
+}
+
+.admin-form {
+  margin-bottom: 28px;
+}
+
+.admin-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.admin-form-wide {
+  grid-column: 1 / -1;
+}
+
+.admin-form-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.admin-row-actions {
+  white-space: nowrap;
+}
+
+.admin-row-actions .link-btn + .link-btn {
+  margin-left: 12px;
+}
+
+.link-btn.danger {
+  color: #b91c1c;
+}
+
+.row-editing td {
+  background: var(--bg-peach);
+}
+
+.table-sub {
+  display: block;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+}
+
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.admin-toolbar select,
+.status-select {
+  padding: 8px 12px;
+  border: 1px solid var(--border-warm);
+  border-radius: 10px;
+  background: var(--surface);
+  font: inherit;
+  color: var(--ink-cocoa);
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--bg-peach);
+  color: var(--accent-honey);
+}
+
+.status-pill.status-confirmed,
+.status-pill.status-shipping {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.status-pill.status-done {
+  background: #ecfdf3;
+  color: #15803d;
+}
+
+.status-pill.status-cancelled {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+@media (max-width: 900px) {
+  .hello {
+    display: none;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

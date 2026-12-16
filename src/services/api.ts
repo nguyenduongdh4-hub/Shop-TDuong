@@ -6,6 +6,27 @@ export const api = axios.create({
   timeout: 10000,
 });
 
+export const TOKEN_KEY = "shopmini-token";
+
+// Tự gắn token vào MỌI request nếu đã đăng nhập
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem(TOKEN_KEY);
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+  return config;
+});
+
+// BTVN 3: token hết hạn/không hợp lệ (401 cho request CÓ gửi token) thì xóa token, về trang đăng nhập.
+// Bỏ qua request không có token, ví dụ đăng nhập sai mật khẩu cũng trả 401.
+api.interceptors.response.use(undefined, (err) => {
+  if (axios.isAxiosError(err) && err.response?.status === 401 && err.config?.headers?.Authorization) {
+    localStorage.removeItem(TOKEN_KEY);
+    if (window.location.pathname !== "/login") window.location.assign("/login");
+  }
+  return Promise.reject(err);
+});
+
 // Lấy câu thông báo lỗi dễ hiểu từ lỗi axios
 export function getErrorMessage(err: unknown): string {
   if (axios.isAxiosError(err)) {
