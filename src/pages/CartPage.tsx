@@ -138,9 +138,9 @@ export default function CartPage() {
             <span>Tổng cộng</span>
             <strong>{formatPrice(total)}</strong>
           </div>
-          <button type="button" className="btn receipt-checkout-btn" disabled>
+          <Link to="/checkout" className="btn receipt-checkout-btn">
             Đặt hàng
-          </button>
+          </Link>
           <Link to="/" className="back-link receipt-continue">
             ← Chọn thêm bánh kẹo
           </Link>

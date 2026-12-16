@@ -15,7 +15,10 @@ export default function ProductCard({ product }: Props) {
   return (
     <article className="product-card">
       <Link to={`/products/${product.id}`} className="product-thumb">
-        <img src={product.image} alt={product.name} />
+        <img
+          src={product.image || "https://placehold.co/400x300?text=ShopTDuong"}
+          alt={product.name}
+        />
         <span className="card-category-pill">{product.category}</span>
         {outOfStock && <span className="out-of-stock-badge">Hết hàng</span>}
         {lowStock && (

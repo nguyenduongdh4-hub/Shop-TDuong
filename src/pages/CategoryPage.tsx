@@ -2,8 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import ProductList from "../components/ProductList";
 import type { Product } from "../data/products";
-import { getProducts } from "../services/productService";
-import { filterProducts } from "../utils/product";
+import { getCategories, getProducts } from "../services/productService";
+import { getErrorMessage } from "../services/api";
 
 export default function CategoryPage() {
   const { name } = useParams();
@@ -13,17 +13,27 @@ export default function CategoryPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // URL chứa tên danh mục, API lọc theo id: tra id từ danh sách danh mục trước
   useEffect(() => {
-    getProducts()
-      .then((data) => setProducts(data))
-      .catch((err: Error) => setError(err.message))
+    setLoading(true);
+    getCategories()
+      .then(async (categories) => {
+        const category = categories.find((c) => c.name === categoryName);
+        if (!category) {
+          setError(`Không có danh mục "${categoryName}"`);
+          return;
+        }
+        // shortcut: API cho tối đa 50 sản phẩm một trang, đủ cho tiệm hiện tại; danh mục lớn hơn thì thêm phân trang
+        const res = await getProducts({ categoryId: category.id, limit: 50 });
+        setProducts(res.items);
+        setError("");
+      })
+      .catch((err) => setError(getErrorMessage(err)))
       .finally(() => setLoading(false));
-  }, []);
+  }, [categoryName]);
 
   if (loading) return <p className="container status">Đang tải danh mục...</p>;
   if (error) return <p className="container status error">{error}</p>;
-
-  const filtered = filterProducts(products, { category: categoryName });
 
   return (
     <>
@@ -32,7 +42,7 @@ export default function CategoryPage() {
           ← Tất cả sản phẩm
         </Link>
       </div>
-      <ProductList title={`Danh mục: ${categoryName}`} items={filtered} />
+      <ProductList title={`Danh mục: ${categoryName}`} items={products} />
     </>
   );
 }

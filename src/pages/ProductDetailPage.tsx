@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import ProductList from "../components/ProductList";
 import type { Product } from "../data/products";
-import { getProducts } from "../services/productService";
+import { getProductById, getProducts } from "../services/productService";
+import { getErrorMessage } from "../services/api";
 import { formatPrice } from "../utils/format";
 import { useCart } from "../hooks/useCart";
 
@@ -11,52 +12,46 @@ export default function ProductDetailPage() {
   const navigate = useNavigate();
   const { add } = useCart();
 
-  const [allProducts, setAllProducts] = useState<Product[]>([]);
-  const [loadedId, setLoadedId] = useState<string | undefined>(undefined);
+  const [product, setProduct] = useState<Product | null>(null);
+  const [similarProducts, setSimilarProducts] = useState<Product[]>([]);
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
-    let active = true;
-    getProducts()
-      .then((data) => {
-        if (active) {
-          setAllProducts(data);
-          setError("");
-          setQuantity(1);
-        }
+    setLoading(true);
+    setQuantity(1);
+    getProductById(Number(id))
+      .then((p) => {
+        setProduct(p);
+        setError("");
       })
-      .catch((err: Error) => {
-        if (active) setError(err.message);
-      })
-      .finally(() => {
-        if (active) setLoadedId(id);
-      });
-    return () => {
-      active = false;
-    };
+      .catch((err) => setError(getErrorMessage(err)))
+      .finally(() => setLoading(false));
   }, [id]);
 
-  const loading = loadedId !== id;
+  // BTVN 2: sản phẩm cùng danh mục, bỏ chính sản phẩm đang xem
+  const categoryId = product?.categoryId;
+  const productId = product?.id;
+  useEffect(() => {
+    if (!categoryId) return;
+    getProducts({ categoryId, limit: 4 })
+      .then((res) => setSimilarProducts(res.items.filter((p) => p.id !== productId)))
+      .catch(() => setSimilarProducts([]));
+  }, [categoryId, productId]);
+
   if (loading) return <p className="container status">Đang tải...</p>;
-  if (error) return <p className="container status error">{error}</p>;
 
-  const product = allProducts.find((p) => p.id === Number(id));
-
-  if (!product) {
+  if (error || !product) {
     return (
       <div className="container status">
-        <p>Không tìm thấy sản phẩm.</p>
+        <p className="error">{error || "Không tìm thấy sản phẩm"}</p>
         <Link to="/" className="back-link">
           ← Về trang chủ
         </Link>
       </div>
     );
   }
-
-  const similarProducts = allProducts
-    .filter((p) => p.category === product.category && p.id !== product.id)
-    .slice(0, 3);
 
   const handleBuy = () => {
     add(product, quantity);
@@ -73,7 +68,10 @@ export default function ProductDetailPage() {
 
       <div className="container detail">
         <div className="detail-media">
-          <img src={product.image} alt={product.name} />
+          <img
+            src={product.image || "https://placehold.co/400x300?text=ShopTDuong"}
+            alt={product.name}
+          />
         </div>
 
         <div className="detail-info">
@@ -158,7 +156,7 @@ export default function ProductDetailPage() {
       </div>
 
       <div className="similar-section">
-        <ProductList title="Sản phẩm tương tự" items={similarProducts} />
+        <ProductList title="Sản phẩm cùng danh mục" items={similarProducts} />
       </div>
     </>
   );
