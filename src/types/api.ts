@@ -10,6 +10,7 @@ export type ProductSort = "newest" | "price_asc" | "price_desc";
 export type ProductQuery = {
   keyword?: string;
   categoryId?: number;
+  inStock?: boolean;
   sort?: ProductSort;
   page?: number;
   limit?: number;

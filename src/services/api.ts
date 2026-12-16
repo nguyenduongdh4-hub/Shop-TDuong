@@ -19,8 +19,14 @@ api.interceptors.request.use((config) => {
 
 // BTVN 3: token hết hạn/không hợp lệ (401 cho request CÓ gửi token) thì xóa token, về trang đăng nhập.
 // Bỏ qua request không có token, ví dụ đăng nhập sai mật khẩu cũng trả 401.
+// Bỏ qua /auth/me lúc mở trang: AuthContext tự xóa token, khách vẫn xem tiếp trang công khai.
 api.interceptors.response.use(undefined, (err) => {
-  if (axios.isAxiosError(err) && err.response?.status === 401 && err.config?.headers?.Authorization) {
+  if (
+    axios.isAxiosError(err) &&
+    err.response?.status === 401 &&
+    err.config?.headers?.Authorization &&
+    err.config.url !== "/auth/me"
+  ) {
     localStorage.removeItem(TOKEN_KEY);
     if (window.location.pathname !== "/login") window.location.assign("/login");
   }
