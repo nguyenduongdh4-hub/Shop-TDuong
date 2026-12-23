@@ -7,6 +7,8 @@ export type Product = {
   categoryId?: number;
   stock: number;
   description?: string;
+  avgRating?: number | null; // làm thêm: điểm đánh giá trung bình (1 chữ số thập phân), null khi chưa có
+  reviewCount?: number;
 };
 
 export const products: Product[] = [

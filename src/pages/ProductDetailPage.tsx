@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import ProductList from "../components/ProductList";
+import ProductReviews from "../components/ProductReviews";
 import type { Product } from "../data/products";
 import { getProductById, getProducts } from "../services/productService";
 import { getErrorMessage } from "../services/api";
@@ -154,6 +155,14 @@ export default function ProductDetailPage() {
           )}
         </div>
       </div>
+
+      <ProductReviews
+        key={product.id}
+        productId={product.id}
+        avgRating={product.avgRating}
+        reviewCount={product.reviewCount}
+        onSaved={() => getProductById(product.id).then(setProduct).catch(() => {})}
+      />
 
       <div className="similar-section">
         <ProductList title="Sản phẩm cùng danh mục" items={similarProducts} />

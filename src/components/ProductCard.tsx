@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import type { Product } from "../data/products";
-import { formatPrice } from "../utils/format";
+import { formatPrice, formatRating } from "../utils/format";
+import RatingStars from "./RatingStars";
 import { useCart } from "../hooks/useCart";
 
 type Props = {
@@ -30,6 +31,18 @@ export default function ProductCard({ product }: Props) {
         <Link to={`/products/${product.id}`} className="product-title-link">
           <h3>{product.name}</h3>
         </Link>
+        <p className="card-rating">
+          {product.reviewCount && product.avgRating ? (
+            <>
+              <RatingStars value={product.avgRating} />
+              <span>
+                {formatRating(product.avgRating)} ({product.reviewCount} đánh giá)
+              </span>
+            </>
+          ) : (
+            <span>Chưa có đánh giá</span>
+          )}
+        </p>
         {product.description && (
           <p className="product-excerpt">{product.description}</p>
         )}

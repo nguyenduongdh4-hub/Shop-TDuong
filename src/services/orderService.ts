@@ -11,7 +11,7 @@ export async function getOrderById(id: number): Promise<Order> {
   return res.data;
 }
 
-export type OrderSummary = { id: number; total: number; status: string; createdAt: string };
+export type OrderSummary = { id: number; discount: number; total: number; status: string; createdAt: string };
 
 export async function getMyOrders(): Promise<OrderSummary[]> {
   const res = await api.get<OrderSummary[]>("/orders/my");

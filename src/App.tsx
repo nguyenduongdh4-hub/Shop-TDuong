@@ -13,6 +13,8 @@ import RegisterPage from "./pages/RegisterPage";
 import MyOrdersPage from "./pages/MyOrdersPage";
 import AdminProductsPage from "./pages/admin/AdminProductsPage";
 import AdminOrdersPage from "./pages/admin/AdminOrdersPage";
+import AdminCouponsPage from "./pages/admin/AdminCouponsPage";
+import AdminDashboardPage from "./pages/admin/AdminDashboardPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import "./App.css";
 
@@ -33,6 +35,9 @@ function App() {
         {/* Chỉ admin */}
         <Route path="admin/products" element={<ProtectedRoute role="admin"><AdminProductsPage /></ProtectedRoute>} />
         <Route path="admin/orders" element={<ProtectedRoute role="admin"><AdminOrdersPage /></ProtectedRoute>} />
+        {/* Làm thêm */}
+        <Route path="admin/coupons" element={<ProtectedRoute role="admin"><AdminCouponsPage /></ProtectedRoute>} />
+        <Route path="admin/dashboard" element={<ProtectedRoute role="admin"><AdminDashboardPage /></ProtectedRoute>} />
         <Route path="about" element={<AboutPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>

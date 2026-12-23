@@ -85,8 +85,20 @@ export default function OrderSuccessPage() {
             ))}
           </tbody>
           <tfoot>
+            {order.discount > 0 && (
+              <>
+                <tr>
+                  <td colSpan={3}>Tạm tính</td>
+                  <td>{formatPrice(order.total + order.discount)}</td>
+                </tr>
+                <tr className="discount-row">
+                  <td colSpan={3}>Giảm giá (mã {order.couponCode})</td>
+                  <td>-{formatPrice(order.discount)}</td>
+                </tr>
+              </>
+            )}
             <tr>
-              <td colSpan={3}>Tổng cộng</td>
+              <td colSpan={3}>{order.discount > 0 ? "Khách trả" : "Tổng cộng"}</td>
               <td className="cart-subtotal">{formatPrice(order.total)}</td>
             </tr>
           </tfoot>

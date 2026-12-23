@@ -4,6 +4,8 @@ import { Link, useNavigate } from "react-router";
 import { useCart } from "../hooks/useCart";
 import { useAuth } from "../hooks/useAuth";
 import { createOrder } from "../services/orderService";
+import { checkCoupon } from "../services/couponService";
+import type { CouponCheck } from "../types/api";
 import { getErrorMessage } from "../services/api";
 import { formatPrice } from "../utils/format";
 
@@ -25,6 +27,11 @@ export default function CheckoutPage() {
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");
+  // Làm thêm: mã giảm giá. Số tiền ở đây chỉ để xem trước, server tính lại khi đặt hàng
+  const [couponInput, setCouponInput] = useState("");
+  const [coupon, setCoupon] = useState<CouponCheck | null>(null);
+  const [couponError, setCouponError] = useState("");
+  const [checkingCoupon, setCheckingCoupon] = useState(false);
 
   if (items.length === 0) {
     return (
@@ -37,6 +44,31 @@ export default function CheckoutPage() {
       </div>
     );
   }
+
+  // Giỏ đổi sau khi áp mã thì phải áp lại để tính đúng tiền giảm
+  const applied = coupon && coupon.subtotal === total ? coupon : null;
+  const payable = applied ? applied.total : total;
+
+  const handleApplyCoupon = async (e: FormEvent) => {
+    e.preventDefault();
+    if (!couponInput.trim()) return;
+    setCheckingCoupon(true);
+    setCouponError("");
+    try {
+      setCoupon(await checkCoupon(couponInput.trim(), total));
+    } catch (err) {
+      setCoupon(null);
+      setCouponError(getErrorMessage(err));
+    } finally {
+      setCheckingCoupon(false);
+    }
+  };
+
+  const removeCoupon = () => {
+    setCoupon(null);
+    setCouponInput("");
+    setCouponError("");
+  };
 
   // Một hàm onChange dùng chung cho mọi ô nhập, dựa vào tên trường
   const handleChange = (name: keyof FormData, value: string) => {
@@ -62,6 +94,7 @@ export default function CheckoutPage() {
       const order = await createOrder({
         ...form,
         items: items.map((i) => ({ productId: i.product.id, quantity: i.quantity })),
+        couponCode: applied?.code,
       });
       clear();
       navigate(`/orders/${order.id}`, { replace: true });
@@ -111,7 +144,7 @@ export default function CheckoutPage() {
           </p>
         )}
         <button className="btn" type="submit" disabled={submitting}>
-          {submitting ? "Đang gửi..." : `Đặt hàng · ${formatPrice(total)}`}
+          {submitting ? "Đang gửi..." : `Đặt hàng · ${formatPrice(payable)}`}
         </button>
       </form>
 
@@ -123,8 +156,45 @@ export default function CheckoutPage() {
             <span>{formatPrice(product.price * quantity)}</span>
           </p>
         ))}
+        <form className="coupon-box" onSubmit={handleApplyCoupon} noValidate>
+          <label htmlFor="coupon-code">Mã giảm giá</label>
+          <div className="coupon-row">
+            <input
+              id="coupon-code"
+              value={couponInput}
+              placeholder="VD: NGOT10"
+              autoComplete="off"
+              aria-invalid={!!couponError}
+              onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+            />
+            <button type="submit" className="btn btn-outline" disabled={checkingCoupon || !couponInput.trim()}>
+              {checkingCoupon ? "Đang kiểm tra..." : "Áp dụng"}
+            </button>
+          </div>
+          {couponError && (
+            <small className="error" role="alert">
+              {couponError}
+            </small>
+          )}
+        </form>
+        {applied && (
+          <>
+            <p>
+              Tạm tính <span>{formatPrice(total)}</span>
+            </p>
+            <p className="coupon-applied">
+              <span>
+                Mã {applied.code} (-{applied.discountPercent}%){" "}
+                <button type="button" className="link-btn" onClick={removeCoupon}>
+                  Bỏ mã
+                </button>
+              </span>
+              <span>-{formatPrice(applied.discount)}</span>
+            </p>
+          </>
+        )}
         <p className="order-total">
-          Tổng cộng <strong>{formatPrice(total)}</strong>
+          Tổng cộng <strong>{formatPrice(payable)}</strong>
         </p>
         <Link to="/cart" className="back-link">
           ← Sửa giỏ hàng

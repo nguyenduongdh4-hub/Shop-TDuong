@@ -4,6 +4,7 @@ import { ORDER_STATUS_LABELS, getAllOrders, updateOrderStatus } from "../../serv
 import type { AdminOrder, OrderStatus } from "../../services/orderService";
 import { getErrorMessage } from "../../services/api";
 import { formatPrice } from "../../utils/format";
+import AdminNav from "../../components/AdminNav";
 
 const STATUSES = Object.keys(ORDER_STATUS_LABELS) as OrderStatus[];
 
@@ -44,9 +45,7 @@ export default function AdminOrdersPage() {
     <div className="container page-block admin-page">
       <div className="section-head-row">
         <h2 className="section-title">Quản trị đơn hàng</h2>
-        <Link to="/admin/products" className="back-link">
-          ← Quản trị sản phẩm
-        </Link>
+        <AdminNav />
       </div>
 
       <div className="admin-toolbar">

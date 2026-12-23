@@ -13,6 +13,7 @@ import {
 import type { ProductInput } from "../../services/productService";
 import { getErrorMessage } from "../../services/api";
 import { formatPrice } from "../../utils/format";
+import AdminNav from "../../components/AdminNav";
 
 const EMPTY: ProductInput = { name: "", price: 0, stock: 0, categoryId: 0, image: "", description: "" };
 
@@ -101,9 +102,7 @@ export default function AdminProductsPage() {
     <div className="container page-block admin-page">
       <div className="section-head-row">
         <h2 className="section-title">Quản trị sản phẩm</h2>
-        <Link to="/admin/orders" className="back-link">
-          Quản trị đơn hàng →
-        </Link>
+        <AdminNav />
       </div>
 
       <form className="form admin-form" onSubmit={handleSubmit} noValidate>
